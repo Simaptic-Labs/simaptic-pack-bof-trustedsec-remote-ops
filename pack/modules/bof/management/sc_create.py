@@ -18,10 +18,7 @@ class Module:
         packer.addstr(context.params.get("ServiceName", ""))
         packer.addstr(context.params.get("BinPath", ""))
         packer.addstr(context.params.get("DisplayName", ""))
-        _description_val = context.params.get("Description", "") or ""
-        if isinstance(_description_val, str):
-            _description_val = _description_val.encode("utf-8")
-        packer.addbytes(_description_val)
+        packer.addstr(context.params.get("Description", "") or "")
         packer.addshort(int(context.params.get("ErrorMode", "0") or "0", 0))
         packer.addshort(int(context.params.get("StartMode", "0") or "0", 0))
         packer.addshort(int(context.params.get("ServiceType", "0") or "0", 0))

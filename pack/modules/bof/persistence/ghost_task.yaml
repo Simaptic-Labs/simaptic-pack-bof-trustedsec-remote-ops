@@ -51,9 +51,15 @@ options:
     required: false
     value: NT AUTHORITY\SYSTEM
   - name: ScheduleType
-    description: 'Trigger type: once, daily, weekly, hourly, minute, logon, startup.'
+    description: 'Trigger type: second, daily, weekly, logon.'
     required: false
-    value: once
+    value: daily
+    strict: true
+    suggested_values:
+      - second
+      - daily
+      - weekly
+      - logon
   - name: Time
     description: 'Start time HH:MM for date-based triggers, or seconds for hourly/minute.'
     required: false

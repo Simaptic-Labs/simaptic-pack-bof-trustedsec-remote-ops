@@ -16,10 +16,7 @@ class Module:
         packer = Packer()
         packer.addstr(context.params.get("Hostname", ""))
         packer.addstr(context.params.get("ServiceName", ""))
-        _description_val = context.params.get("Description", "") or ""
-        if isinstance(_description_val, str):
-            _description_val = _description_val.encode("utf-8")
-        packer.addbytes(_description_val)
+        packer.addstr(context.params.get("Description", "") or "")
 
         output = context.main_menu.modulesv2.format_bof_output(
             bof_data_b64=b64_bof_data,

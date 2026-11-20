@@ -1,4 +1,5 @@
 import base64
+import struct
 
 from empire.server.core.module_context import ModuleContext
 from empire.server.core.module_models import ModuleResult
@@ -25,11 +26,17 @@ class Module:
         packer.addint(_HIVES[context.params.get("Hive", "HKLM").upper()])
         packer.addstr(context.params.get("Path", ""))
         packer.addstr(context.params.get("ValueName", ""))
-        packer.addint(int(context.params.get("ValueType", "0") or "0"))
-        _data_val = context.params.get("Data", "") or ""
-        if isinstance(_data_val, str):
-            _data_val = _data_val.encode("utf-8")
-        packer.addbytes(_data_val)
+        value_type = int(context.params.get("ValueType", "1") or "1")
+        packer.addint(value_type)
+        data_str = context.params.get("Data", "") or ""
+        if value_type in (1, 2):
+            packer.addstr(data_str)
+        elif value_type in (4, 11):
+            packer.addbytes(struct.pack("<I", int(data_str)))
+        else:
+            if isinstance(data_str, str):
+                data_str = data_str.encode("utf-8")
+            packer.addbytes(data_str)
 
         output = context.main_menu.modulesv2.format_bof_output(
             bof_data_b64=b64_bof_data,

@@ -38,7 +38,7 @@ bof:
   x86: bof/privesc/make_token_cert/make_token_cert.x86.o
   x64: bof/privesc/make_token_cert/make_token_cert.x64.o
   entry_point: ''
-  format_string: bb
+  format_string: bZ
 script_path: ''
 script_end: ''
 advanced:

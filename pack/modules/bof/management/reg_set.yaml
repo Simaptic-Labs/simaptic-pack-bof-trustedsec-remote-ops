@@ -54,7 +54,7 @@ options:
     required: true
     value: 1
   - name: Data
-    description: 'Value data as bytes (for REG_SZ: the string; for REG_DWORD: 4 little-endian bytes; for REG_BINARY: raw bytes).'
+    description: 'Value data (REG_SZ/REG_EXPAND_SZ: a string; REG_DWORD/REG_QWORD: a decimal integer; REG_BINARY: raw bytes).'
     required: true
     value: ''
 bof:

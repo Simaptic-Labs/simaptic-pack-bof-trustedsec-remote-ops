@@ -32,8 +32,9 @@ class Module:
         b64_bof_data = base64.b64encode(bof_data).decode("utf-8")
 
         packer = Packer()
-        # arglen the BOF reads with BeaconDataInt — the 9 string positional args.
-        packer.addint(len(Module._STRING_ARGS))
+        day = context.params.get("Day", "") or ""
+        arglen = len(Module._STRING_ARGS) + 1 if day else len(Module._STRING_ARGS)
+        packer.addint(arglen)
         for arg_name in Module._STRING_ARGS:
             packer.addstr(context.params.get(arg_name, ""))
 

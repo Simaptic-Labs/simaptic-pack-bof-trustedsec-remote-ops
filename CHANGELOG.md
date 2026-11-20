@@ -12,7 +12,7 @@ option, major for a removed or renamed module or a removed option.
 - Initial release: 40 TrustedSec Remote Operations BOFs ported from
   [CS-Remote-OPs-BOF](https://github.com/trustedsec/CS-Remote-OPs-BOF)
   at commit `756cabbb`.
-- Categories: management (24), persistence (2), credentials (9),
+- Categories: management (25), persistence (2), credentials (9),
   privesc (3), lateral_movement (1).
 - Depends on the `csharp-core` pack (`>=1.1.0`), which ships the RunCOFF
   loader the .NET agent runs BOF tasks through.
