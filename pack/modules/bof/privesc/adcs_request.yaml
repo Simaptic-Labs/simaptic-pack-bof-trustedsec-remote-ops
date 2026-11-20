@@ -1,0 +1,73 @@
+name: adcs_request
+authors:
+  - name: TrustedSec
+    handle: '@TrustedSec'
+    link: https://github.com/trustedsec
+description: |
+  Request an AD CS enrollment certificate from a specified certificate authority. Can ask for a specific template, subject, subject-alt name and application policy OID, and optionally install the resulting certificate into the user/machine store.
+software: ''
+tactics: ['TA0004']
+techniques: ['T1649']
+background: false
+output_extension:
+needs_admin: false
+opsec_safe: false
+language: bof
+min_language_version: ''
+comments:
+  - https://github.com/trustedsec/CS-Remote-OPs-BOF
+
+options:
+  - name: Architecture
+    description: Architecture of the BOF to generate with (x64 or x86).
+    required: true
+    value: x64
+    strict: true
+    suggested_values:
+      - x64
+      - x86
+  - name: CA
+    description: 'CA to request the cert from (e.g. ''CA01.corp.local\CORP-CA'').'
+    required: true
+    value: ''
+  - name: Template
+    description: Certificate template name (e.g. 'User').
+    required: true
+    value: ''
+  - name: Subject
+    description: Subject name (optional).
+    required: false
+    value: ''
+  - name: AltName
+    description: Subject alternative name (optional).
+    required: false
+    value: ''
+  - name: AltUrl
+    description: Subject alternative URL (optional).
+    required: false
+    value: ''
+  - name: Install
+    description: '1 to install the cert into the user/machine store, 0 to return it only.'
+    required: true
+    value: 0
+  - name: Machine
+    description: 1 to use the machine cert store instead of the user store.
+    required: true
+    value: 0
+  - name: AppPolicy
+    description: '1 to add the Client-Auth application policy OID.'
+    required: true
+    value: 0
+  - name: Dns
+    description: 1 to add a DNS SAN.
+    required: true
+    value: 0
+bof:
+  x86: bof/privesc/adcs_request/adcs_request.x86.o
+  x64: bof/privesc/adcs_request/adcs_request.x64.o
+  entry_point: ''
+  format_string: ZZZZZssss
+script_path: ''
+script_end: ''
+advanced:
+  custom_generate: true

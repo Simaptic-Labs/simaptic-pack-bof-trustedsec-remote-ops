@@ -1,0 +1,56 @@
+name: reg_save
+authors:
+  - name: TrustedSec
+    handle: '@TrustedSec'
+    link: https://github.com/trustedsec
+description: |
+  Save a registry hive subtree to a file on disk on the local machine. Useful for offline parsing of SAM/SYSTEM/SECURITY hives.
+software: ''
+tactics: ['TA0006']
+techniques: ['T1003.002']
+background: false
+output_extension:
+needs_admin: true
+opsec_safe: false
+language: bof
+min_language_version: ''
+comments:
+  - https://github.com/trustedsec/CS-Remote-OPs-BOF
+
+options:
+  - name: Architecture
+    description: Architecture of the BOF to generate with (x64 or x86).
+    required: true
+    value: x64
+    strict: true
+    suggested_values:
+      - x64
+      - x86
+  - name: RegPath
+    description: Registry subpath under the chosen hive (e.g. SAM, SYSTEM, SECURITY).
+    required: true
+    value: ''
+  - name: OutputFile
+    description: Output file path for the saved hive.
+    required: true
+    value: ''
+  - name: Hive
+    description: Registry hive to save.
+    required: true
+    value: HKLM
+    strict: true
+    suggested_values:
+      - HKCR
+      - HKCU
+      - HKLM
+      - HKU
+      - HKCC
+bof:
+  x86: bof/management/reg_save/reg_save.x86.o
+  x64: bof/management/reg_save/reg_save.x64.o
+  entry_point: ''
+  format_string: zzi
+script_path: ''
+script_end: ''
+advanced:
+  custom_generate: true

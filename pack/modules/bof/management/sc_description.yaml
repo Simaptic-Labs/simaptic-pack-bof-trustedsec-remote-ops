@@ -1,0 +1,49 @@
+name: sc_description
+authors:
+  - name: TrustedSec
+    handle: '@TrustedSec'
+    link: https://github.com/trustedsec
+description: |
+  Modify the description field of an existing Windows service on a local or remote machine. Equivalent to `sc.exe description`.
+software: ''
+tactics: ['TA0005']
+techniques: ['T1070']
+background: false
+output_extension:
+needs_admin: true
+opsec_safe: true
+language: bof
+min_language_version: ''
+comments:
+  - https://github.com/trustedsec/CS-Remote-OPs-BOF
+
+options:
+  - name: Architecture
+    description: Architecture of the BOF to generate with (x64 or x86).
+    required: true
+    value: x64
+    strict: true
+    suggested_values:
+      - x64
+      - x86
+  - name: Hostname
+    description: Target hostname (empty for local machine).
+    required: false
+    value: ''
+  - name: ServiceName
+    description: Name of the service to modify.
+    required: true
+    value: ''
+  - name: Description
+    description: New description text.
+    required: true
+    value: ''
+bof:
+  x86: bof/management/sc_description/sc_description.x86.o
+  x64: bof/management/sc_description/sc_description.x64.o
+  entry_point: ''
+  format_string: zzz
+script_path: ''
+script_end: ''
+advanced:
+  custom_generate: true

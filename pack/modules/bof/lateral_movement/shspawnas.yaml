@@ -1,0 +1,52 @@
+name: shspawnas
+authors:
+  - name: TrustedSec
+    handle: '@TrustedSec'
+    link: https://github.com/trustedsec
+description: |
+  Spawn a new process as another user via LogonUser + CreateProcessAsUserW and optionally inject shellcode into it. x64 only.
+software: ''
+tactics: ['TA0008', 'TA0005']
+techniques: ['T1134.002', 'T1055']
+background: false
+output_extension:
+needs_admin: false
+opsec_safe: false
+language: bof
+min_language_version: ''
+comments:
+  - https://github.com/trustedsec/CS-Remote-OPs-BOF
+
+options:
+  - name: Architecture
+    description: Architecture of the BOF to generate with (x64 only).
+    required: true
+    value: x64
+    strict: true
+    suggested_values:
+      - x64
+  - name: Domain
+    description: Domain for the user (empty for local).
+    required: false
+    value: ''
+  - name: UserName
+    description: Username to spawn the process as.
+    required: true
+    value: ''
+  - name: Password
+    description: Password for the user.
+    required: true
+    value: ''
+  - name: ShellcodeFile
+    description: Local path on the OPERATOR machine to a shellcode .bin file; its bytes are shipped to the BOF.
+    required: false
+    value: ''
+bof:
+  x86: ''
+  x64: bof/lateral_movement/shspawnas/shspawnas.x64.o
+  entry_point: ''
+  format_string: ZZZb
+script_path: ''
+script_end: ''
+advanced:
+  custom_generate: true

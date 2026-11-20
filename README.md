@@ -20,4 +20,8 @@ Every vendored source under `src/<tool>/` is pinned to an upstream commit in
 [`UPSTREAM.yaml`](UPSTREAM.yaml). CI rebuilds each module from that pinned source.
 
 <!-- sources:start -->
+| Source | Upstream | Commit | License |
+|---|---|---|---|
+| `src/Remote` | [trustedsec/CS-Remote-OPs-BOF](https://github.com/trustedsec/CS-Remote-OPs-BOF) | [`756cabb`](https://github.com/trustedsec/CS-Remote-OPs-BOF/tree/756cabbb4f2ac64e1b9799e09b4fc12f305db915) | GPL-2.0 |
+| `src/common` | [trustedsec/CS-Remote-OPs-BOF](https://github.com/trustedsec/CS-Remote-OPs-BOF) | [`756cabb`](https://github.com/trustedsec/CS-Remote-OPs-BOF/tree/756cabbb4f2ac64e1b9799e09b4fc12f305db915) | GPL-2.0 |
 <!-- sources:end -->

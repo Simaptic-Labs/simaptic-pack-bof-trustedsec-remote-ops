@@ -1,5 +1,68 @@
-# Upstream provenance for vendored sources.
+# Upstream provenance for vendored sources under src/.
 # Each entry records the upstream repo, the commit the vendored copy matches,
-# the subdirectory in upstream, the license, and files that differ (empty = exact match).
+# the subdirectory in upstream, and files that differ (empty = exact match).
+# See README.md for the generated "Sources and licenses" table.
+#
+# The vendored Remote/ and common/ trees come from trustedsec/CS-Remote-OPs-BOF
+# at commit 756cabbb (2026-09-24). Every C/H file in both trees matches upstream
+# byte-for-byte; the 40 differs below are per-module Makefiles that have had
+# upstream's local "mkdir -p ../../../Remote/<name> ; mv <name>*.o ../../../Remote/<name>"
+# move step dropped, because the pack's top-level Makefile relocates outputs to
+# pack/module_source/bof/ directly.
 
-sources: {}
+sources:
+  Remote:
+    repo: https://github.com/trustedsec/CS-Remote-OPs-BOF
+    commit: 756cabbb4f2ac64e1b9799e09b4fc12f305db915
+    path: src/Remote
+    license: GPL-2.0
+    author: TrustedSec
+    differs:
+      - ProcessDestroy/Makefile
+      - ProcessListHandles/Makefile
+      - adcs_request/Makefile
+      - adcs_request_on_behalf/Makefile
+      - adduser/Makefile
+      - addusertogroup/Makefile
+      - ask_mfa/Makefile
+      - chromeKey/Makefile
+      - disableuser/Makefile
+      - enableuser/Makefile
+      - get_azure_token/Makefile
+      - get_priv/Makefile
+      - ghost_task/Makefile
+      - global_unprotect/Makefile
+      - lastpass/Makefile
+      - make_token_cert/Makefile
+      - office_tokens/Makefile
+      - procdump/Makefile
+      - reg_delete/Makefile
+      - reg_save/Makefile
+      - reg_set/Makefile
+      - sc_config/Makefile
+      - sc_create/Makefile
+      - sc_delete/Makefile
+      - sc_description/Makefile
+      - sc_failure/Makefile
+      - sc_start/Makefile
+      - sc_stop/Makefile
+      - schtaskscreate/Makefile
+      - schtasksdelete/Makefile
+      - schtasksrun/Makefile
+      - schtasksstop/Makefile
+      - setuserpass/Makefile
+      - shspawnas/Makefile
+      - shutdown/Makefile
+      - slackKey/Makefile
+      - slack_cookie/Makefile
+      - stayawake/Makefile
+      - suspendresume/Makefile
+      - unexpireuser/Makefile
+
+  common:
+    repo: https://github.com/trustedsec/CS-Remote-OPs-BOF
+    commit: 756cabbb4f2ac64e1b9799e09b4fc12f305db915
+    path: src/common
+    license: GPL-2.0
+    author: TrustedSec
+    differs: []
