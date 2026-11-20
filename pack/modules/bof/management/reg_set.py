@@ -5,11 +5,11 @@ from empire.server.core.module_models import ModuleResult
 from empire.server.utils.bof_packer import Packer
 
 _HIVES = {
-    "HKCR": -2147483648,  # 0x80000000 as signed int32
-    "HKCU": -2147483647,  # 0x80000001
-    "HKLM": -2147483646,  # 0x80000002
-    "HKU":  -2147483645,  # 0x80000003
-    "HKCC": -2147483643,  # 0x80000005
+    "HKCR": 0,
+    "HKCU": 1,
+    "HKLM": 2,
+    "HKU":  3,
+    "HKCC": 5,
 }
 
 class Module:

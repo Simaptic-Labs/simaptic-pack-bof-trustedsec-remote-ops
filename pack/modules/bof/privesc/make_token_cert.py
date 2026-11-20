@@ -24,10 +24,7 @@ class Module:
         pfx_bytes = Path(pfx_path).read_bytes() if pfx_path else b""
         packer.addbytes(pfx_bytes)
 
-        password = context.params.get("PfxPassword", "") or ""
-        if isinstance(password, str):
-            password = password.encode("utf-16le")
-        packer.addbytes(password)
+        packer.addWstr(context.params.get("PfxPassword", "") or "")
 
         output = context.main_menu.modulesv2.format_bof_output(
             bof_data_b64=b64_bof_data,

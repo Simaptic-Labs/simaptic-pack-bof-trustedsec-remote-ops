@@ -4,6 +4,14 @@ from empire.server.core.module_context import ModuleContext
 from empire.server.core.module_models import ModuleResult
 from empire.server.utils.bof_packer import Packer
 
+_HIVES = {
+    "HKCR": 0,
+    "HKCU": 1,
+    "HKLM": 2,
+    "HKU":  3,
+    "HKCC": 5,
+}
+
 
 class Module:
     @staticmethod
@@ -16,7 +24,7 @@ class Module:
         packer = Packer()
         packer.addstr(context.params.get("RegPath", ""))
         packer.addstr(context.params.get("OutputFile", ""))
-        packer.addint(int(context.params.get("Flags", "0") or "0"))
+        packer.addint(_HIVES[context.params.get("Hive", "HKLM").upper()])
 
         output = context.main_menu.modulesv2.format_bof_output(
             bof_data_b64=b64_bof_data,

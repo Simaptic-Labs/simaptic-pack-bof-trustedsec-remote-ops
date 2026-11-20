@@ -18,10 +18,7 @@ class Module:
         packer.addstr(context.params.get("Scope", ""))
         packer.addint(int(context.params.get("Browser", "0") or "0"))
         packer.addstr(context.params.get("LoginHint", ""))
-        _browserpath_val = context.params.get("BrowserPath", "") or ""
-        if isinstance(_browserpath_val, str):
-            _browserpath_val = _browserpath_val.encode("utf-8")
-        packer.addbytes(_browserpath_val)
+        packer.addstr(context.params.get("BrowserPath", "") or "")
 
         output = context.main_menu.modulesv2.format_bof_output(
             bof_data_b64=b64_bof_data,

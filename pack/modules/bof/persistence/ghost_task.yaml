@@ -66,7 +66,7 @@ bof:
   x86: bof/persistence/ghost_task/ghost_task.x86.o
   x64: bof/persistence/ghost_task/ghost_task.x64.o
   entry_point: ''
-  format_string: zzzzzzzzz
+  format_string: izzzzzzzzz
 script_path: ''
 script_end: ''
 advanced:

@@ -27,17 +27,24 @@ options:
       - x64
       - x86
   - name: RegPath
-    description: Full registry path (e.g. HKLM\SAM).
+    description: Registry subpath under the chosen hive (e.g. SAM, SYSTEM, SECURITY).
     required: true
     value: ''
   - name: OutputFile
     description: Output file path for the saved hive.
     required: true
     value: ''
-  - name: Flags
-    description: 'Save flags (0=standard REG_STANDARD_FORMAT).'
+  - name: Hive
+    description: Registry hive to save.
     required: true
-    value: 0
+    value: HKLM
+    strict: true
+    suggested_values:
+      - HKCR
+      - HKCU
+      - HKLM
+      - HKU
+      - HKCC
 bof:
   x86: bof/management/reg_save/reg_save.x86.o
   x64: bof/management/reg_save/reg_save.x64.o
