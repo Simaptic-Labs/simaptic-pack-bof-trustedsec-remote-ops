@@ -42,7 +42,7 @@ bof:
   x86: bof/management/sc_description/sc_description.x86.o
   x64: bof/management/sc_description/sc_description.x64.o
   entry_point: ''
-  format_string: zzb
+  format_string: zzz
 script_path: ''
 script_end: ''
 advanced:

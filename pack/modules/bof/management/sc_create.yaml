@@ -62,7 +62,7 @@ bof:
   x86: bof/management/sc_create/sc_create.x86.o
   x64: bof/management/sc_create/sc_create.x64.o
   entry_point: ''
-  format_string: zzzzbsss
+  format_string: zzzzzsss
 script_path: ''
 script_end: ''
 advanced:

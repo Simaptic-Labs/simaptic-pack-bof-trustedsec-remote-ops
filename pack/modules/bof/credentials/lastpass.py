@@ -21,7 +21,7 @@ class Module:
 
         pid_text = context.params.get("Pids", "") or ""
         pids = [int(p) for p in (p.strip() for p in pid_text.split(",")) if p]
-        pid_bytes = b"".join(struct.pack("<I", pid) for pid in pids)
+        pid_bytes = b"".join(struct.pack(">I", pid) for pid in pids)
 
         packer = Packer()
         packer.addint(len(pids))
