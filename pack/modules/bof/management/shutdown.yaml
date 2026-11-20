@@ -1,0 +1,57 @@
+name: shutdown
+authors:
+  - name: TrustedSec
+    handle: '@TrustedSec'
+    link: https://github.com/trustedsec
+description: |
+  Shut down or reboot a local or remote computer, optionally forcing a logoff of signed-in users and showing a message.
+software: ''
+tactics: ['TA0040']
+techniques: ['T1529']
+background: false
+output_extension:
+needs_admin: true
+opsec_safe: false
+language: bof
+min_language_version: ''
+comments:
+  - https://github.com/trustedsec/CS-Remote-OPs-BOF
+
+options:
+  - name: Architecture
+    description: Architecture of the BOF to generate with (x64 or x86).
+    required: true
+    value: x64
+    strict: true
+    suggested_values:
+      - x64
+      - x86
+  - name: Hostname
+    description: Target hostname (empty for local machine).
+    required: false
+    value: ''
+  - name: Message
+    description: Optional message displayed to users before shutdown.
+    required: false
+    value: ''
+  - name: Timeout
+    description: Seconds to wait before the operation starts.
+    required: true
+    value: 30
+  - name: CloseApps
+    description: '1 to force-close running apps, 0 otherwise.'
+    required: true
+    value: 0
+  - name: Reboot
+    description: '1 to reboot instead of shutting down, 0 otherwise.'
+    required: true
+    value: 0
+bof:
+  x86: bof/management/shutdown/shutdown.x86.o
+  x64: bof/management/shutdown/shutdown.x64.o
+  entry_point: ''
+  format_string: zziss
+script_path: ''
+script_end: ''
+advanced:
+  custom_generate: true

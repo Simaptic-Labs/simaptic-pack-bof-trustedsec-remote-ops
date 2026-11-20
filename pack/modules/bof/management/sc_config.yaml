@@ -1,0 +1,57 @@
+name: sc_config
+authors:
+  - name: TrustedSec
+    handle: '@TrustedSec'
+    link: https://github.com/trustedsec
+description: |
+  Reconfigure an existing Windows service's binary path, error mode and start type on a local or remote machine. Equivalent to `sc.exe config`.
+software: ''
+tactics: ['TA0003']
+techniques: ['T1543.003']
+background: false
+output_extension:
+needs_admin: true
+opsec_safe: false
+language: bof
+min_language_version: ''
+comments:
+  - https://github.com/trustedsec/CS-Remote-OPs-BOF
+
+options:
+  - name: Architecture
+    description: Architecture of the BOF to generate with (x64 or x86).
+    required: true
+    value: x64
+    strict: true
+    suggested_values:
+      - x64
+      - x86
+  - name: Hostname
+    description: Target hostname (empty for local machine).
+    required: false
+    value: ''
+  - name: ServiceName
+    description: Name of the service to reconfigure.
+    required: true
+    value: ''
+  - name: BinPath
+    description: New binary path for the service.
+    required: true
+    value: ''
+  - name: ErrorMode
+    description: 'Error control (0=ignore, 1=normal, 2=severe, 3=critical).'
+    required: true
+    value: 1
+  - name: StartMode
+    description: 'Start type (2=auto, 3=manual, 4=disabled).'
+    required: true
+    value: 3
+bof:
+  x86: bof/management/sc_config/sc_config.x86.o
+  x64: bof/management/sc_config/sc_config.x64.o
+  entry_point: ''
+  format_string: zzzss
+script_path: ''
+script_end: ''
+advanced:
+  custom_generate: true

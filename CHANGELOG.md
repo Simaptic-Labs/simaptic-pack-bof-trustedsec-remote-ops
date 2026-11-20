@@ -5,4 +5,14 @@ All notable changes to `empire-pack-bof-trustedsec-remote-ops` are documented he
 [semver](https://semver.org): patch for a module fix, minor for a new module or
 option, major for a removed or renamed module or a removed option.
 
-## [Unreleased]
+## [1.0.0]
+
+### Added
+
+- Initial release: 40 TrustedSec Remote Operations BOFs ported from
+  [CS-Remote-OPs-BOF](https://github.com/trustedsec/CS-Remote-OPs-BOF)
+  at commit `756cabbb`.
+- Categories: management (24), persistence (2), credentials (9),
+  privesc (3), lateral_movement (1).
+- Depends on the `csharp-core` pack (`>=1.1.0`), which ships the RunCOFF
+  loader the .NET agent runs BOF tasks through.

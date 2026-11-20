@@ -1,0 +1,45 @@
+name: make_token_cert
+authors:
+  - name: TrustedSec
+    handle: '@TrustedSec'
+    link: https://github.com/trustedsec
+description: |
+  Impersonate a user by acquiring a Kerberos TGT via the altname of a client-auth certificate supplied as a PFX. Replaces the current beacon's token with the impersonated user's token (schannel PKINIT).
+software: ''
+tactics: ['TA0004']
+techniques: ['T1134.003', 'T1649']
+background: false
+output_extension:
+needs_admin: false
+opsec_safe: false
+language: bof
+min_language_version: ''
+comments:
+  - https://github.com/trustedsec/CS-Remote-OPs-BOF
+
+options:
+  - name: Architecture
+    description: Architecture of the BOF to generate with (x64 or x86).
+    required: true
+    value: x64
+    strict: true
+    suggested_values:
+      - x64
+      - x86
+  - name: PfxPath
+    description: Local path on the OPERATOR machine to a .pfx file; contents are shipped to the BOF.
+    required: true
+    value: ''
+  - name: PfxPassword
+    description: Password for the .pfx file (empty if no password).
+    required: false
+    value: ''
+bof:
+  x86: bof/privesc/make_token_cert/make_token_cert.x86.o
+  x64: bof/privesc/make_token_cert/make_token_cert.x64.o
+  entry_point: ''
+  format_string: bb
+script_path: ''
+script_end: ''
+advanced:
+  custom_generate: true

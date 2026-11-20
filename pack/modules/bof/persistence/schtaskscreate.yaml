@@ -1,0 +1,65 @@
+name: schtaskscreate
+authors:
+  - name: TrustedSec
+    handle: '@TrustedSec'
+    link: https://github.com/trustedsec
+description: |
+  Create a new Windows scheduled task on a local or remote machine from an XML task definition, via the Task Scheduler COM interface. Equivalent to `schtasks /create /xml`.
+software: ''
+tactics: ['TA0003']
+techniques: ['T1053.005']
+background: false
+output_extension:
+needs_admin: false
+opsec_safe: false
+language: bof
+min_language_version: ''
+comments:
+  - https://github.com/trustedsec/CS-Remote-OPs-BOF
+
+options:
+  - name: Architecture
+    description: Architecture of the BOF to generate with (x64 or x86).
+    required: true
+    value: x64
+    strict: true
+    suggested_values:
+      - x64
+      - x86
+  - name: Hostname
+    description: Target hostname (empty for local machine).
+    required: false
+    value: ''
+  - name: UserName
+    description: Username to connect to the remote host (empty uses current token).
+    required: false
+    value: ''
+  - name: Password
+    description: Password for UserName.
+    required: false
+    value: ''
+  - name: TaskPath
+    description: Full path where the task will live (e.g. \Foo\Bar).
+    required: true
+    value: ''
+  - name: XmlText
+    description: XML task definition (an upstream example is src/Remote/schtaskscreate/test_task.xml).
+    required: true
+    value: ''
+  - name: LogonMode
+    description: 'Task logon mode (3=TASK_LOGON_INTERACTIVE_TOKEN, 1=TASK_LOGON_PASSWORD).'
+    required: true
+    value: 3
+  - name: Force
+    description: '1 to overwrite an existing task of the same name, 0 to fail if one exists.'
+    required: true
+    value: 1
+bof:
+  x86: bof/persistence/schtaskscreate/schtaskscreate.x86.o
+  x64: bof/persistence/schtaskscreate/schtaskscreate.x64.o
+  entry_point: ''
+  format_string: ZZZZZii
+script_path: ''
+script_end: ''
+advanced:
+  custom_generate: true

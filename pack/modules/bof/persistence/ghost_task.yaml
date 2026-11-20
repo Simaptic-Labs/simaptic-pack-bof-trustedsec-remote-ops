@@ -1,0 +1,73 @@
+name: ghost_task
+authors:
+  - name: TrustedSec
+    handle: '@TrustedSec'
+    link: https://github.com/trustedsec
+description: |
+  Create a hidden ('ghost') scheduled task that does not appear in `schtasks /query` or the Task Scheduler MMC. Writes task registration directly under the Tasks registry key, bypassing the normal Task Scheduler service. Requires SYSTEM on the target when operating locally.
+software: ''
+tactics: ['TA0003']
+techniques: ['T1053.005', 'T1562.001']
+background: false
+output_extension:
+needs_admin: true
+opsec_safe: false
+language: bof
+min_language_version: ''
+comments:
+  - https://github.com/trustedsec/CS-Remote-OPs-BOF
+
+options:
+  - name: Architecture
+    description: Architecture of the BOF to generate with (x64 or x86).
+    required: true
+    value: x64
+    strict: true
+    suggested_values:
+      - x64
+      - x86
+  - name: ComputerName
+    description: Target hostname or 'localhost' for local operation (requires SYSTEM locally).
+    required: true
+    value: localhost
+  - name: Operation
+    description: 'Task operation: ''add'' or ''delete''.'
+    required: true
+    value: add
+  - name: TaskName
+    description: Scheduled task name.
+    required: true
+    value: ''
+  - name: Program
+    description: Program to run.
+    required: false
+    value: ''
+  - name: Argument
+    description: Arguments passed to Program.
+    required: false
+    value: ''
+  - name: UserName
+    description: Account the task runs as (e.g. 'NT AUTHORITY\SYSTEM').
+    required: false
+    value: NT AUTHORITY\SYSTEM
+  - name: ScheduleType
+    description: 'Trigger type: once, daily, weekly, hourly, minute, logon, startup.'
+    required: false
+    value: once
+  - name: Time
+    description: 'Start time HH:MM for date-based triggers, or seconds for hourly/minute.'
+    required: false
+    value: ''
+  - name: Day
+    description: 'Day(s) for weekly trigger (e.g. ''monday,friday'').'
+    required: false
+    value: ''
+bof:
+  x86: bof/persistence/ghost_task/ghost_task.x86.o
+  x64: bof/persistence/ghost_task/ghost_task.x64.o
+  entry_point: ''
+  format_string: zzzzzzzzz
+script_path: ''
+script_end: ''
+advanced:
+  custom_generate: true
