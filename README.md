@@ -1,4 +1,4 @@
-# empire-pack-bof-trustedsec-remote-ops
+# simaptic-pack-bof-trustedsec-remote-ops
 
 TrustedSec Remote Operations BOFs
 
