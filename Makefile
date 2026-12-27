@@ -26,6 +26,10 @@ PRIVESC := make_token_cert adcs_request adcs_request_on_behalf
 
 LATERAL_MOVEMENT := shspawnas
 
+# Modules that declare no x86 build. Its .o is dropped, because the registry
+# refuses a compiled file that no module declares.
+X64_ONLY := shspawnas
+
 ALL_TOOLS := $(MANAGEMENT) $(PERSISTENCE) $(CREDENTIALS) $(PRIVESC) $(LATERAL_MOVEMENT)
 
 .PHONY: all clean list $(ALL_TOOLS)
@@ -39,6 +43,7 @@ define build_rule
 $(1):
 	@echo "Building $(1) → $$(OUTBASE)/$(2)/$(1)"
 	@$$(MAKE) -C src/Remote/$(1) all 2>&1 | sed 's/^/  /'
+	$(if $(filter $(1),$(X64_ONLY)),@rm -f src/Remote/$(1)/$(1).x86.o)
 	@mkdir -p $$(OUTBASE)/$(2)/$(1)
 	@mv src/Remote/$(1)/$(1)*.o $$(OUTBASE)/$(2)/$(1)/ 2>/dev/null
 endef
