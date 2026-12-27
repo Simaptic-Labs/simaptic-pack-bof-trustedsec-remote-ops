@@ -5,6 +5,13 @@ All notable changes to `simaptic-pack-bof-trustedsec-remote-ops` are documented 
 [semver](https://semver.org): patch for a module fix, minor for a new module or
 option, major for a removed or renamed module or a removed option.
 
+## [1.0.3]
+
+### Fixed
+
+- No longer ships an x86 build of `shspawnas`, which the module never declared or
+  used. The registry refused 1.0.2 because of it.
+
 ## [1.0.2]
 
 ### Fixed
